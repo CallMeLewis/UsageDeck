@@ -61,7 +61,7 @@ public sealed class ProviderRefreshCoordinatorTests
         [
             ProviderId.Codex,
             ProviderId.Claude,
-            ProviderId.Antigravity,
+            ProviderId.Kiro,
             ProviderId.Copilot,
         ];
         FakeProvider[] providers = providerIds.Select(providerId => new FakeProvider(

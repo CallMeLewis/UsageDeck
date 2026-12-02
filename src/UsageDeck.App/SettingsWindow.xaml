@@ -80,16 +80,6 @@
                     </NavigationViewItem.Content>
                 </NavigationViewItem>
                 <NavigationViewItem
-                    AutomationProperties.Name="Antigravity provider settings"
-                    Tag="provider:antigravity">
-                    <NavigationViewItem.Content>
-                        <StackPanel Orientation="Horizontal" Spacing="10">
-                            <local:ProviderLogo Width="18" Height="18" ProviderKey="antigravity" />
-                            <TextBlock VerticalAlignment="Center" Text="Antigravity" />
-                        </StackPanel>
-                    </NavigationViewItem.Content>
-                </NavigationViewItem>
-                <NavigationViewItem
                     AutomationProperties.Name="GitHub Copilot provider settings"
                     Tag="provider:copilot">
                     <NavigationViewItem.Content>
@@ -346,7 +336,6 @@
                                             <ComboBoxItem Content="All providers" Tag="all" />
                                             <ComboBoxItem Content="OpenAI Codex" Tag="codex" />
                                             <ComboBoxItem Content="Claude" Tag="claude" />
-                                            <ComboBoxItem Content="Antigravity" Tag="antigravity" />
                                             <ComboBoxItem Content="GitHub Copilot" Tag="copilot" />
                                             <ComboBoxItem Content="Kiro" Tag="kiro" />
                                             <ComboBoxItem Content="Amp" Tag="amp" />

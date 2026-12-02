@@ -191,7 +191,6 @@ public sealed class PresentationModelsTests
     [Theory]
     [InlineData("codex", "codex")]
     [InlineData("claude", "claude")]
-    [InlineData("antigravity", "agy")]
     [InlineData("copilot", "gh")]
     [InlineData("kiro", "kiro-cli")]
     [InlineData("amp", "amp")]

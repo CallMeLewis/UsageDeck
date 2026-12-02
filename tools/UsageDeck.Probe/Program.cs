@@ -4,7 +4,6 @@ using UsageDeck.Core.Providers;
 using UsageDeck.Infrastructure.Compatibility;
 using UsageDeck.Infrastructure.Processes;
 using UsageDeck.Infrastructure.Providers.Amp;
-using UsageDeck.Infrastructure.Providers.Antigravity;
 using UsageDeck.Infrastructure.Providers.Claude;
 using UsageDeck.Infrastructure.Providers.Codex;
 using UsageDeck.Infrastructure.Providers.Copilot;
@@ -29,8 +28,6 @@ IUsageProvider provider = args switch
             httpClient: new HttpClient { Timeout = Timeout.InfiniteTimeSpan }),
     [var name] when name.Equals("claude-cli", StringComparison.OrdinalIgnoreCase) =>
         new ClaudeUsageProvider(new PtySessionFactory(), executableLocator),
-    [var name] when name.Equals("antigravity", StringComparison.OrdinalIgnoreCase) =>
-        new AntigravityUsageProvider(new PtySessionFactory(), executableLocator),
     [var name] when name.Equals("copilot", StringComparison.OrdinalIgnoreCase) =>
         new CopilotUsageProvider(new ProcessSessionFactory(), executableLocator),
     [var name] when name.Equals("kiro", StringComparison.OrdinalIgnoreCase) =>
@@ -40,7 +37,7 @@ IUsageProvider provider = args switch
     [var name] when name.Equals("kimi", StringComparison.OrdinalIgnoreCase) =>
         new KimiCodeUsageProvider(new HttpClient { Timeout = Timeout.InfiniteTimeSpan }, executableLocator),
     _ => throw new ArgumentException(
-        "Usage: UsageDeck.Probe [codex | claude | claude-cli | claude-capture | antigravity | copilot | kiro | amp | kimi]")
+        "Usage: UsageDeck.Probe [codex | claude | claude-cli | claude-capture | copilot | kiro | amp | kimi]")
 };
 
 try

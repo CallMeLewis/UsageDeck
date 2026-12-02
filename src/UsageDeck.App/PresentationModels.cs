@@ -57,15 +57,6 @@ public sealed record ProviderSettingsPresentation(
                 true,
                 "Managed by the Claude Code CLI",
                 "UsageDeck uses the provider-owned sign-in and does not store credentials from the Claude Code CLI. The faster direct usage check is off unless you turn it on below."),
-            [ProviderId.Antigravity] = new(
-                ProviderId.Antigravity,
-                "Shows backend model quota data for the account signed in to the Antigravity CLI.",
-                "Antigravity CLI backend quota",
-                "Command-line tool",
-                "agy",
-                true,
-                "Managed by the Antigravity CLI",
-                "UsageDeck uses the provider-owned sign-in and does not store credentials from the Antigravity CLI. Cloud activity is included when it uses the same account and quota."),
             [ProviderId.Copilot] = new(
                 ProviderId.Copilot,
                 "Shows GitHub Copilot quota data through the signed-in GitHub CLI.",
