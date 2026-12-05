@@ -9,6 +9,7 @@ using UsageDeck.Infrastructure.Compatibility;
 using UsageDeck.Infrastructure.Processes;
 using UsageDeck.Infrastructure.Providers;
 using UsageDeck.Infrastructure.Providers.Amp;
+using UsageDeck.Infrastructure.Providers.Antigravity;
 using UsageDeck.Infrastructure.Providers.Claude;
 using UsageDeck.Infrastructure.Providers.Codex;
 using UsageDeck.Infrastructure.Providers.Copilot;
@@ -117,6 +118,7 @@ public partial class App : Application, IDisposable
                 httpClient: this._httpClient,
                 useUsageApi: () => this.CurrentSettings.UseClaudeUsageApi,
                 processRunner: processSessionFactory),
+            new AntigravityUsageProvider(processSessionFactory, executableLocator, cliVersionReader: cliVersionReader),
             new CopilotUsageProvider(processSessionFactory, executableLocator, cliVersionReader: cliVersionReader),
             new KiroUsageProvider(
                 processSessionFactory,

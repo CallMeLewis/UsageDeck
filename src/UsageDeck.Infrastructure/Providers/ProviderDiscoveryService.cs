@@ -28,6 +28,7 @@ public sealed class ProviderDiscoveryService
         [
             (ProviderId.Codex, "codex", "Codex CLI"),
             (ProviderId.Claude, "claude", "Claude Code CLI"),
+            (ProviderId.Antigravity, "agy", "Antigravity CLI"),
             (ProviderId.Copilot, "gh", "GitHub CLI"),
             (ProviderId.Kiro, "kiro-cli", "Kiro CLI"),
             (ProviderId.Amp, "amp", "Amp CLI"),

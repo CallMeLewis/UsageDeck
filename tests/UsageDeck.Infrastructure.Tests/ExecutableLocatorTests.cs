@@ -23,6 +23,7 @@ public sealed class ExecutableLocatorTests : IDisposable
     [Theory]
     [InlineData("codex", "user", ".codex/packages/standalone/current/bin/codex.exe")]
     [InlineData("claude", "user", ".local/bin/claude.exe")]
+    [InlineData("agy", "local", "agy/bin/agy.exe")]
     [InlineData("gh", "programs", "GitHub CLI/gh.exe")]
     [InlineData("kiro-cli", "programs", "Kiro-Cli/kiro-cli.exe")]
     [InlineData("amp", "user", ".amp/bin/amp.exe")]

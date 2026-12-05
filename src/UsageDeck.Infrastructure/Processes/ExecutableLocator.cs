@@ -141,6 +141,9 @@ public sealed class ExecutableLocator : IExecutableLocator
                 }
 
                 break;
+            case "agy":
+                yield return PathFrom(this._roots.LocalApplicationData, "agy", "bin", "agy.exe");
+                break;
             case "gh":
                 yield return PathFrom(this._roots.ProgramFiles, "GitHub CLI", "gh.exe");
                 yield return PathFrom(this._roots.ProgramFilesX86, "GitHub CLI", "gh.exe");

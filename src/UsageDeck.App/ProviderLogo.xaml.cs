@@ -31,6 +31,7 @@ public sealed partial class ProviderLogo : UserControl
         this.AllMark.Visibility = Visibility.Collapsed;
         this.OpenAiMark.Visibility = Visibility.Collapsed;
         this.AnthropicMark.Visibility = Visibility.Collapsed;
+        this.AntigravityMark.Visibility = Visibility.Collapsed;
         this.CopilotMark.Visibility = Visibility.Collapsed;
         this.KiroMark.Visibility = Visibility.Collapsed;
         this.AmpMark.Visibility = Visibility.Collapsed;
@@ -43,6 +44,7 @@ public sealed partial class ProviderLogo : UserControl
         {
             "all" => this.AllMark,
             "claude" => this.AnthropicMark,
+            "antigravity" => this.AntigravityMark,
             "copilot" => this.CopilotMark,
             "kiro" => this.KiroMark,
             "amp" => this.AmpMark,

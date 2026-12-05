@@ -32,6 +32,7 @@ UsageDeck brings usage from several coding assistants into one compact WinUI 3 w
 | --- | --- |
 | Codex | Installed Codex CLI app server |
 | Claude Code | Authenticated `/usage` view of the signed-in Claude Code CLI, or an opt-in direct check of Anthropic's usage service |
+| Antigravity | `agy usage` from the signed-in Antigravity CLI |
 | GitHub Copilot | Authenticated GitHub CLI (`gh`) |
 | Kiro | `kiro-cli` |
 | Amp | `amp` CLI |
@@ -59,7 +60,8 @@ For TheClawBay, open **Settings → Providers → TheClawBay** and choose **Auto
 
 Most usage collection happens locally through provider-owned tools. UsageDeck does not log tokens, cookies, raw provider responses, or captured terminal output.
 
-- Codex, Copilot, Kiro, and Amp keep authentication under their own tools.
+- Codex, Antigravity, Copilot, Kiro, and Amp keep authentication under their own tools.
+- Antigravity runs `agy usage --json`, the Antigravity CLI's own usage command. agy answers it from Google's backend without running a model, using the sign-in your installed CLI already has. It needs a release of the Antigravity CLI that includes `agy usage`; older releases ask you to run `agy update`.
 - Claude reads the authenticated `/usage` view through Claude Code itself, so sign-in stays with Claude Code. With Claude Code 2.1.178 or later, UsageDeck runs `claude -p /usage`, which Claude Code answers locally without a model request, with tools and MCP servers disabled and no session saved. Older versions open `/usage` in an isolated terminal session with tools disabled, and UsageDeck answers Claude Code's one-time folder trust prompt for its folder only. Both run in UsageDeck's own empty `ClaudeProbe` folder. UsageDeck reads the plan name from Claude Code's local sign-in file and never writes to that file. **Settings → Providers → Claude → Faster direct usage check** is off by default. When you turn it on, UsageDeck sends the access token stored by Claude Code only to Anthropic's fixed usage endpoint and falls back to the `/usage` view if that fails. The direct check also shows limit resets that Claude Code offers through `/limit-reset`; Anthropic reports these only to a current Claude Code CLI, so this request identifies itself with the installed Claude Code version. Anthropic does not document that endpoint or officially support its use by other apps, and UsageDeck asks you to confirm the risk before enabling it.
 - Kimi Code uses the sign-in that the Kimi Code CLI keeps under `%USERPROFILE%\.kimi-code` (or `KIMI_CODE_HOME`). The access token is sent only to Kimi Code's usage service at `api.kimi.com` or `api.kimi.ai`, which also returns the plan name. Kimi Code's access token lasts about 15 minutes and Kimi Code renews it only while it's working, so when it has lapsed UsageDeck renews it through Kimi's sign-in service at `auth.kimi.com` or `auth.kimi.ai`, as a second Kimi Code window would, and immediately saves the renewed token back to Kimi Code's credentials file, which Kimi Code re-reads before each request. Each renewal replaces the refresh token, so if UsageDeck ever reports that it couldn't save a renewed sign-in, run `kimi login`. A renewal that Kimi's service rejects never changes the file. Sign-ins kept in the system keyring are not read.
 - Z.AI sends its key only to the fixed endpoint for the selected region and never writes it to the settings file.

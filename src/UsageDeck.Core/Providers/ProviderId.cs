@@ -5,6 +5,7 @@ public readonly record struct ProviderId
     public static readonly ProviderId All = new("all");
     public static readonly ProviderId Codex = new("codex");
     public static readonly ProviderId Claude = new("claude");
+    public static readonly ProviderId Antigravity = new("antigravity");
     public static readonly ProviderId Copilot = new("copilot");
     public static readonly ProviderId Kiro = new("kiro");
     public static readonly ProviderId Amp = new("amp");
@@ -14,7 +15,7 @@ public readonly record struct ProviderId
     public static readonly ProviderId TheClawBay = new("theclawbay");
 
     public static IReadOnlyList<ProviderId> Supported { get; } =
-        [Codex, Claude, Copilot, Kiro, Amp, KimiCode, OpenCodeGo, Zai, TheClawBay];
+        [Codex, Claude, Antigravity, Copilot, Kiro, Amp, KimiCode, OpenCodeGo, Zai, TheClawBay];
 
     // OpenCode Go remains implemented but is unavailable until it has a safe, authoritative usage source.
     public static IReadOnlyList<ProviderId> Available { get; } =
@@ -40,6 +41,7 @@ public readonly record struct ProviderId
         "all" => "All providers",
         "codex" => "OpenAI Codex",
         "claude" => "Claude",
+        "antigravity" => "Antigravity",
         "copilot" => "GitHub Copilot",
         "kiro" => "Kiro",
         "amp" => "Amp",

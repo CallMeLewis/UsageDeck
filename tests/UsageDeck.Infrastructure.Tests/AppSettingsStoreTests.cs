@@ -388,29 +388,6 @@ public sealed class AppSettingsStoreTests : IDisposable
     }
 
     [Fact]
-    public void LoadRemovesRetiredAntigravityProviderAndRepairsSelection()
-    {
-        Directory.CreateDirectory(this._directory);
-        string path = Path.Combine(this._directory, "settings.json");
-        File.WriteAllText(path, """
-            {
-              "enabledProviders": ["antigravity", "claude"],
-              "defaultProvider": "antigravity",
-              "providerNotifications": [{ "provider": "antigravity" }, { "provider": "claude" }]
-            }
-            """);
-
-        AppSettingsLoadResult result = new AppSettingsStore(path).Load();
-
-        Assert.Equal([ProviderId.Claude], result.Settings.EnabledProviders);
-        Assert.Equal(ProviderId.Claude, result.Settings.DefaultProvider);
-        Assert.DoesNotContain(
-            result.Settings.ProviderNotifications!,
-            value => value.ProviderId == new ProviderId("antigravity"));
-        Assert.Equal("Unsupported saved providers were removed.", result.SafeWarning);
-    }
-
-    [Fact]
     public void LoadOnlyUnknownProvidersRestoresDefaults()
     {
         Directory.CreateDirectory(this._directory);

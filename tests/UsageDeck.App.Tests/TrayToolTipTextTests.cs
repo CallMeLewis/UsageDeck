@@ -112,7 +112,7 @@ public sealed class TrayToolTipTextTests
             ProviderId.KimiCode,
             ProviderId.Codex,
             ProviderId.Claude,
-            ProviderId.Kiro,
+            ProviderId.Antigravity,
             ProviderId.Copilot,
             ProviderId.Amp,
         ];
@@ -156,7 +156,7 @@ public sealed class TrayToolTipTextTests
         [
             ProviderId.Codex,
             ProviderId.Claude,
-            ProviderId.KimiCode,
+            ProviderId.Antigravity,
             ProviderId.Copilot,
             ProviderId.Kiro,
             ProviderId.Amp,
